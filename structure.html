@@ -1,0 +1,52 @@
+<html>
+
+<head>
+    <script src="finance.js" defer></script>
+    <link href="finance.css" rel="stylesheet">
+    <title>holmie's finance records</title>
+</head>
+
+<body>
+
+    <head>
+        <h1>holmie's finance records</h1>
+        <input type="button" value="delete" id="deleteButton">
+        <input type="button" value="edit" id="editButton">
+        <input type="button" value="add" id="addButton">
+    </head>
+    <main>
+        <h3>total:</h3>
+        <p id="total">0.00</p>
+        <h3>transactions</h3>
+        <ul id="recordList"></ul>
+        <dialog id="addTransactionDialog">
+            <form method="dialog">
+                <label for="date">date:</label>
+                <input type="date" id="date" name="date"><br><br>
+                <label for="amount">amount:</label>
+                <input type="number" id="amount" name="amount"><br><br>
+                <label for="description">description:</label>
+                <input type="text" id="description" name="description"><br><br>
+                <label class="alert" id="addAlert"></label>
+                <button id="cancelButton">cancel</button>
+                <input type="button" value="add" id="addTransactionButton">
+            </form>
+        </dialog>
+        <dialog id="editTransactionDialog">
+            <form method="dialog">
+                <label for="editDate">date:</label>
+                <input type="date" id="editDate" name="editDate"><br><br>
+                <label for="editAmount">amount:</label>
+                <input type="number" id="editAmount" name="editAmount"><br><br>
+                <label for="editDescription">description:</label>
+                <input type="text" id="editDescription" name="editDescription"><br><br>
+                <label class="alert" id="editAlert"></label>
+                <button id="cancelEditButton">cancel</button>
+                <input type="button" value="delete" id="deleteTransactionButton">
+                <input type="button" value="save" id="saveEditButton">
+            </form>
+    </main>
+    <footer></footer>
+</body>
+
+</html>
