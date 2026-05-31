@@ -2,6 +2,7 @@
 const addButton=document.getElementById("addButton");
 const addTransactionDialog=document.getElementById("addTransactionDialog");
 const recordUnorderedList=document.querySelector('#recordList');
+const totalDisplay=document.querySelector('#total');
 
 //transaction data structure
 function Transaction(recordDate,recordAmount,recordDescription){
@@ -27,12 +28,19 @@ const alert=(content,target)=>{
 
 //arange the records and update the total
 const arrange=()=>{
+    recordUnorderedList.innerHTML="";
     const transactionList=JSON.parse(localStorage.getItem('recordList'));
+    let total=0;
     const printRecord=(recordObject)=>{
         recordUnorderedList.innerHTML+=`<li>${recordObject.recordDate}.......${recordObject.recordAmount}<br>description:${recordObject.recordDescription}</li>`
+        total+=parseFloat(recordObject.recordAmount);
     };
     transactionList.forEach(printRecord);
+    totalDisplay.textContent=total.toFixed(2);
 };
+
+//display the records when the page is loaded
+window.addEventListener('load',arrange);
 
 //addTransactionDialog setup
 const addTransactionButton=document.querySelector('#addTransactionButton');
@@ -49,6 +57,7 @@ const confirmAddTransaction=()=>{
     }else if(amountNotFilled){
         alert("Please fill in the amount.",addAlert);
     }else{
+        addAlert.textContent="";
         const currentRecordList=JSON.parse(localStorage.getItem("recordList"));
         const currentRecord=new Transaction(addDate.value,addAmount.value,addDescription.value);
         currentRecordList.push(currentRecord);
