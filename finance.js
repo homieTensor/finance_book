@@ -12,9 +12,14 @@ const saveEditButton = document.querySelector('#saveEditButton');
 const recordUnorderedList = document.querySelector('#recordList');
 const totalDisplay = document.querySelector('#total');
 const generalAlert = document.querySelector('#generalAlert');
+const addTransactionButton = document.querySelector('#addTransactionButton');
+const addDate = document.querySelector('#date');
+const addAmount = document.querySelector('#amount');
+const addDescription = document.querySelector('#description');
+const addAlert = document.querySelector('#addAlert');
 
 //global variables
-let selectedId = 10000000;
+let selectedId = 0;
 let recordSelected = false;
 
 //transaction data structure
@@ -70,6 +75,7 @@ const arrange = () => {
     };
     const clearSelection = () => {
         arrayOfRecords.forEach(removeSelection);
+        recordSelected=false;
     };
     const selectCurrent = (event) => {
         clearAlert(generalAlert);
@@ -89,12 +95,6 @@ const arrange = () => {
 arrange();
 
 //addTransactionDialog setup
-const addTransactionButton = document.querySelector('#addTransactionButton');
-const addDate = document.querySelector('#date');
-const addAmount = document.querySelector('#amount');
-const addDescription = document.querySelector('#description');
-const addAlert = document.querySelector('#addAlert');
-
 const confirmAddTransaction = () => {
     const dateNotFilled = addDate.valueAsDate === null;
     const amountNotFilled = addAmount.value === "";
@@ -168,6 +168,7 @@ const saveChanges = () => {
         localStorage.setItem('recordList',JSON.stringify(otherTransactions));
         editTransactionDialog.close();
         arrange();
+        recordSelected=false;
     }
 };
 saveEditButton.addEventListener('click', saveChanges);
