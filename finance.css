@@ -1,0 +1,6 @@
+.alert{
+    color: red;
+}
+.selectedRecord{
+    border: 1px solid blue;
+}
