@@ -62,7 +62,7 @@ const arrange = () => {
     const transactionList = JSON.parse(localStorage.getItem('recordList'));
     let total = 0;
     const printRecord = (recordObject) => {
-        recordUnorderedList.innerHTML += `<li id="${recordObject.id}" class="record">${recordObject.recordDate}.......${recordObject.recordAmount}<br>description:${recordObject.recordDescription}</li>`
+        recordUnorderedList.innerHTML += `<li id="${recordObject.id}" class="record">${recordObject.recordDate}.......${recordObject.recordAmount}<br>${recordObject.recordDescription}</li><br>`
         total += parseFloat(recordObject.recordAmount);
     };
     transactionList.forEach(printRecord);
